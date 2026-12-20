@@ -2,7 +2,7 @@
 let rainfallData = [];
 let rainfallChartInstance = null;
 
-// Load CSV dataset
+// LOAD DATASET
 async function loadData() {
     try {
         const response = await fetch("perlis_weather_cleaned.csv");
@@ -14,7 +14,10 @@ async function loadData() {
         const csvText = await response.text();
         const rows = csvText.trim().split(/\r?\n/);
 
-        const headers = rows[0].split(",").map(h => h.trim());
+        const headers = rows[0]
+            .replace(/^\uFEFF/, "")
+            .split(",")
+            .map(header => header.trim());
 
         rainfallData = rows.slice(1).map(row => {
             const values = row.split(",");
@@ -30,7 +33,6 @@ async function loadData() {
                 humidity: Number(item.humidity_percent),
                 rainfall: Number(item.rainfall_mm)
             };
-
         }).filter(item =>
             item.date &&
             Number.isFinite(item.rainfall)
@@ -48,9 +50,9 @@ async function loadData() {
     }
 }
 
-// Calculate rainfall statistics
-function calculateRainfall() {
 
+// CALCULATE STATISTICS
+function calculateRainfall() {
     if (rainfallData.length === 0) return;
 
     const total = rainfallData.reduce(
@@ -80,30 +82,35 @@ function calculateRainfall() {
         lowest.toFixed(2) + " mm";
 }
 
-// Display dataset in table
-function displayData(data) {
 
+// DISPLAY TABLE
+function displayData(data) {
     const table = document.getElementById("rainfallTable");
 
     table.innerHTML = "";
 
-    data.forEach(item => {
+    if (data.length === 0) {
+        table.innerHTML =
+            "<tr><td colspan='4'>No rainfall records found.</td></tr>";
+    }
 
+    data.forEach(item => {
         const row = document.createElement("tr");
 
         const values = [
             item.date,
-            item.meanTemperature.toFixed(2),
-            item.humidity.toFixed(2),
+            Number.isFinite(item.meanTemperature)
+                ? item.meanTemperature.toFixed(2)
+                : "N/A",
+            Number.isFinite(item.humidity)
+                ? item.humidity.toFixed(2)
+                : "N/A",
             item.rainfall.toFixed(2)
         ];
 
         values.forEach(value => {
-
             const cell = document.createElement("td");
-
             cell.textContent = value;
-
             row.appendChild(cell);
         });
 
@@ -115,9 +122,9 @@ function displayData(data) {
         rainfallData.length + " records";
 }
 
-// Create rainfall line chart
-function createRainfallChart(data) {
 
+// CREATE CHART
+function createRainfallChart(data) {
     const ctx = document.getElementById("rainfallChart");
 
     if (rainfallChartInstance) {
@@ -125,38 +132,26 @@ function createRainfallChart(data) {
     }
 
     rainfallChartInstance = new Chart(ctx, {
-
         type: "line",
 
         data: {
-
             labels: data.map(item => item.date),
 
             datasets: [{
-
                 label: "Rainfall (mm)",
-
                 data: data.map(item => item.rainfall),
-
                 borderColor: "#0891b2",
-
                 backgroundColor: "rgba(8,145,178,0.2)",
-
                 fill: true,
-
                 tension: 0.3
-
             }]
         },
 
         options: {
-
             responsive: true,
-
             maintainAspectRatio: false,
 
             scales: {
-
                 y: {
                     beginAtZero: true,
                     title: {
@@ -176,44 +171,47 @@ function createRainfallChart(data) {
     });
 }
 
-// Search by date
-document.getElementById("searchInput").addEventListener("input", filterData);
 
-// Filter by rainfall amount
-document.getElementById("rainfallFilter").addEventListener("change", filterData);
-
+// SEARCH AND FILTER
 function filterData() {
-
     const keyword = document.getElementById("searchInput")
-        .value.toLowerCase();
+        .value.toLowerCase().trim();
 
     const filter = document.getElementById("rainfallFilter").value;
 
-    let filteredData = rainfallData.filter(item =>
-        item.date.toLowerCase().includes(keyword)
-    );
+    let filteredData = rainfallData.filter(item => {
+        const matchesDate = item.date.toLowerCase().includes(keyword);
 
-    if (filter === "low") {
-        filteredData = filteredData.filter(item =>
-            item.rainfall < 10
-        );
-    }
+        let matchesRainfall = true;
 
-    else if (filter === "medium") {
-        filteredData = filteredData.filter(item =>
-            item.rainfall >= 10 && item.rainfall <= 30
-        );
-    }
+        if (filter === "low") {
+            matchesRainfall = item.rainfall < 10;
+        }
 
-    else if (filter === "high") {
-        filteredData = filteredData.filter(item =>
-            item.rainfall > 30
-        );
-    }
+        else if (filter === "medium") {
+            matchesRainfall =
+                item.rainfall >= 10 && item.rainfall <= 20;
+        }
+
+        else if (filter === "high") {
+            matchesRainfall = item.rainfall > 20;
+        }
+
+        return matchesDate && matchesRainfall;
+    });
 
     displayData(filteredData);
     createRainfallChart(filteredData);
 }
 
-// Start application
+
+// EVENT LISTENERS
+document.getElementById("searchInput")
+    .addEventListener("input", filterData);
+
+document.getElementById("rainfallFilter")
+    .addEventListener("change", filterData);
+
+
+// START WEBSITE
 loadData();
