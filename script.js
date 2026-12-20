@@ -3,7 +3,7 @@ let rainfallData = [];
 
 async function loadData() {
     try {
-        const response = await fetch("data.csv");
+        const response = await fetch("perlis_weather_cleaned.csv");
 
         if (!response.ok) {
             throw new Error("Dataset could not be loaded.");
@@ -16,15 +16,21 @@ async function loadData() {
 
         rainfallData = rows.slice(1).map(row => {
             const values = row.split(",");
+            const item = {};
+
+            headers.forEach((header, index) => {
+                item[header] = values[index]?.trim();
+            });
 
             return {
-                date: values[headers.indexOf("Date")]?.trim(),
-                location: values[headers.indexOf("Location")]?.trim(),
-                rainfall: Number(values[headers.indexOf("Rainfall")])
+                date: item.date,
+                meanTemperature: Number(item.mean_temperature_c),
+                rainfall: Number(item.rainfall_mm),
+                humidity: Number(item.humidity_percent),
+                precipitationHours: Number(item.precipitation_hours)
             };
         }).filter(item =>
             item.date &&
-            item.location &&
             Number.isFinite(item.rainfall)
         );
 
@@ -33,12 +39,13 @@ async function loadData() {
 
     } catch (error) {
         console.error(error);
+
         document.getElementById("rainfallTable").innerHTML =
-            "<tr><td colspan='3'>Dataset not available yet.</td></tr>";
+            "<tr><td colspan='3'>Dataset could not be loaded.</td></tr>";
     }
 }
 
-// Display rainfall data
+// Display rainfall records
 function displayData(data) {
     const table = document.getElementById("rainfallTable");
 
@@ -47,12 +54,17 @@ function displayData(data) {
     data.forEach(item => {
         const row = document.createElement("tr");
 
-        [item.date, item.location, item.rainfall + " mm"]
-            .forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
+        const values = [
+            item.date,
+            item.meanTemperature + " °C",
+            item.rainfall + " mm"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
 
         table.appendChild(row);
     });
@@ -75,17 +87,16 @@ function calculateRainfall() {
         average.toFixed(2) + " mm";
 }
 
-// Search rainfall by location
+// Search by date
 document.getElementById("searchInput").addEventListener("input", function() {
     const keyword = this.value.toLowerCase();
 
     const filteredData = rainfallData.filter(item =>
-        item.location.toLowerCase().includes(keyword)
+        item.date.toLowerCase().includes(keyword)
     );
 
     displayData(filteredData);
 });
 
-// Load dataset when page opens
+// Load dataset
 loadData();
-
