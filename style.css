@@ -6,28 +6,28 @@
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f4f9fc;
-    color: #1e293b;
+    background-color: #fcebf0;
+    color: #3d2c2e;
     line-height: 1.6;
 }
 
 header {
-    background: linear-gradient(135deg, #0369a1, #0ea5e9, #14b8a6);
+    background: linear-gradient(135deg, #6b8f5e, #8eb07c, #e89ab0);
     color: white;
     text-align: center;
     padding: 46px 20px;
-    border-bottom: 4px solid #fde68a;
+    border-bottom: 4px solid #f7c6d4;
 }
 
 header h1 {
     font-size: 32px;
     margin-bottom: 8px;
-    color: #fef9c3; /* Kuning lembut untuk tajuk utama */
-    text-shadow: 0 2px 6px rgba(3, 105, 161, 0.25);
+    color: #fff5f8;
+    text-shadow: 0 2px 6px rgba(79, 107, 68, 0.3);
 }
 
 header p {
-    color: #f0f9ff;
+    color: #f3f9f0;
     font-size: 15px;
 }
 
@@ -38,19 +38,19 @@ main {
 }
 
 section {
-    background: #ffffff;
+    background: #fffafb;
     padding: 24px;
     margin-bottom: 22px;
     border-radius: 14px;
-    border: 1px solid #dbeafe;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.06);
+    border: 1px solid #f5d0dc;
+    box-shadow: 0 4px 14px rgba(107, 143, 94, 0.08);
 }
 
 h2 {
-    color: #0f766e; /* Warna teal gelap untuk tajuk seksyen */
+    color: #4f6b44;
     margin-bottom: 16px;
     padding-left: 12px;
-    border-left: 5px solid #f59e0b; /* Garisan aksen kuning hangat */
+    border-left: 5px solid #e07a96;
 }
 
 .stat-container {
@@ -60,15 +60,15 @@ h2 {
 }
 
 .stat-card {
-    background: #f0f9ff;
+    background: #f2f7ef;
     padding: 22px 14px;
     border-radius: 12px;
-    border: 1px solid #bae6fd;
+    border: 1px solid #cce0c3;
     text-align: center;
 }
 
 .stat-card h3 {
-    color: #0369a1;
+    color: #b84d6b;
     font-size: 13px;
     letter-spacing: 0.03em;
 }
@@ -76,7 +76,7 @@ h2 {
 .stat-card p {
     font-size: 25px;
     font-weight: bold;
-    color: #0f172a;
+    color: #3f5936;
     margin-top: 8px;
 }
 
@@ -84,24 +84,24 @@ input, select {
     width: 100%;
     padding: 12px;
     margin-bottom: 14px;
-    border: 1px solid #bae6fd;
+    border: 1px solid #e5b8c6;
     border-radius: 10px;
     font-size: 15px;
-    background: #f8fafc;
-    color: #1e293b;
+    background: #ffffff;
+    color: #3d2c2e;
 }
 
 input:focus, select:focus {
     outline: none;
     background: #ffffff;
-    border-color: #0ea5e9;
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    border-color: #7ca16b;
+    box-shadow: 0 0 0 3px rgba(124, 161, 107, 0.22);
 }
 
 .table-container {
     overflow-x: auto;
     border-radius: 12px;
-    border: 1px solid #e0f2fe;
+    border: 1px solid #f0cfd9;
 }
 
 table {
@@ -113,25 +113,25 @@ table {
 th, td {
     padding: 12px;
     text-align: center;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #f2dbe2;
 }
 
 th {
-    background-color: #0369a1;
-    color: white;
+    background-color: #6b8f5e;
+    color: #fff9fb;
 }
 
 tr:nth-child(even) {
-    background-color: #f8fcff;
+    background-color: #fdf4f7;
 }
 
 tr:hover {
-    background-color: #e0f2fe;
+    background-color: #eaf3e6;
 }
 
 #recordCount {
     margin-top: 14px;
-    color: #64748b;
+    color: #7a5c65;
     font-size: 14px;
 }
 
@@ -142,8 +142,8 @@ tr:hover {
 }
 
 footer {
-    background-color: #0f766e;
-    color: #f0fdfa;
+    background-color: #56734b;
+    color: #fcebf0;
     text-align: center;
     padding: 20px;
     font-size: 14px;
