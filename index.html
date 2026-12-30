@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,110 +14,121 @@
 
 <body>
 
-<header>
-    <h1>Perlis Rainfall & Weather Analytics</h1>
-    <p>Understanding Rainfall and Weather Patterns in Perlis</p>
-</header>
 
-<main>
+    <header>
+        <h1>Perlis Rainfall & Weather Analytics</h1>
+        <p>Understanding Rainfall and Weather Patterns in Perlis</p>
+    </header>
 
-    <section class="introduction">
-        <h2>Project Overview</h2>
-        <p>
-            This project analyses rainfall and weather data in Perlis
-            to understand rainfall patterns and weather conditions.
-        </p>
-    </section>
+    <main>
 
-    <section>
-        <h2>Rainfall Statistics</h2>
+        <section class="introduction">
+            <h2>Project Overview</h2>
+            <p>
+                This project analyses rainfall and weather data in Perlis
+                to understand rainfall patterns and weather conditions.
+            </p>
+        </section>
 
-        <div class="stat-container">
+        <section>
+            <h2>Rainfall Statistics</h2>
 
-            <div class="stat-card">
-                <h3>Total Rainfall</h3>
-                <p id="totalRainfall">0 mm</p>
+            <div class="stat-container">
+
+                <div class="stat-card">
+                    <h3>Total Rainfall</h3>
+                    <p id="totalRainfall">0 mm</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Rainfall</h3>
+                    <p id="averageRainfall">0 mm</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Highest Rainfall</h3>
+                    <p id="highestRainfall">0 mm</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Lowest Rainfall (Rainy Days)</h3>
+                    <p id="lowestRainfall">0 mm</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Rainfall Data Records</h2>
+
+            <div class="filter-bar">
+                <span>From</span>
+                <input type="date" id="startDate">
+                <span>To</span>
+                <input type="date" id="endDate">
+
+                <div class="filter-box">
+                    <button type="button" id="filterButton">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 4h18l-7 9v7l-4-2v-5z" />
+                        </svg>
+                        Filter
+                    </button>
+
+                    <div id="filterPanel" class="filter-panel" hidden>
+                        <label><input type="checkbox" value="low"> Low (below 10 mm)</label>
+                        <label><input type="checkbox" value="medium"> Medium (10–20 mm)</label>
+                        <label><input type="checkbox" value="high"> High (above 20 mm)</label>
+                    </div>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <h3>Average Rainfall</h3>
-                <p id="averageRainfall">0 mm</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Mean Temperature (°C)</th>
+                            <th>Humidity (%)</th>
+                            <th>Rainfall (mm)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rainfallTable"></tbody>
+                </table>
             </div>
 
-            <div class="stat-card">
-                <h3>Highest Rainfall</h3>
-                <p id="highestRainfall">0 mm</p>
+            <p id="recordCount"></p>
+        </section>
+
+        <section>
+            <h2>Rainfall Trend Analysis</h2>
+            <p>Rainfall distribution according to date.</p>
+
+            <div class="chart-container">
+                <canvas id="rainfallChart"></canvas>
             </div>
+        </section>
 
-            <div class="stat-card">
-                <h3>Lowest Rainfall</h3>
-                <p id="lowestRainfall">0 mm</p>
-            </div>
+        <section>
+            <h2>Conclusion</h2>
 
-        </div>
-    </section>
+            <p>
+                This project analyses rainfall and weather patterns
+                in Perlis using statistical calculations and data
+                visualisation. The results provide an overview of
+                rainfall changes and weather conditions.
+            </p>
+        </section>
 
-    <section>
-        <h2>Rainfall Data Records</h2>
+    </main>
 
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search by date..."
-        >
+    <footer>
+        <p>Data Science Mini Project | Perlis Rainfall & Weather Analytics</p>
+    </footer>
 
-        <select id="rainfallFilter">
-            <option value="all">All Rainfall Records</option>
-            <option value="low">Low Rainfall (Below 10 mm)</option>
-            <option value="medium">Medium Rainfall (10–20 mm)</option>
-            <option value="high">High Rainfall (Above 20 mm)</option>
-        </select>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Mean Temperature (°C)</th>
-                        <th>Humidity (%)</th>
-                        <th>Rainfall (mm)</th>
-                    </tr>
-                </thead>
-
-                <tbody id="rainfallTable"></tbody>
-            </table>
-        </div>
-
-        <p id="recordCount"></p>
-    </section>
-
-    <section>
-        <h2>Rainfall Trend Analysis</h2>
-        <p>Rainfall distribution according to date.</p>
-
-        <div class="chart-container">
-            <canvas id="rainfallChart"></canvas>
-        </div>
-    </section>
-
-    <section>
-        <h2>Conclusion</h2>
-
-        <p>
-            This project analyses rainfall and weather patterns
-            in Perlis using statistical calculations and data
-            visualisation. The results provide an overview of
-            rainfall changes and weather conditions.
-        </p>
-    </section>
-
-</main>
-
-<footer>
-    <p>Data Science Mini Project | Perlis Rainfall & Weather Analytics</p>
-</footer>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
