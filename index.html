@@ -16,7 +16,7 @@
 
 
     <header>
-        <h1>🍓Perlis Rainfall & Weather Analytics🍓</h1>
+        <h1>Perlis Rainfall & Weather Analytics</h1>
         <p>Understanding Rainfall and Weather Patterns in Perlis</p>
     </header>
 
@@ -103,7 +103,11 @@
 
         <section>
             <h2>Rainfall Trend Analysis</h2>
-            <p>Rainfall distribution according to date.</p>
+            <div class="rain-legend">
+                <span><i style="background:#e6a524"></i>Low (below 10 mm)</span>
+                <span><i style="background:#02ff2c"></i>Medium (10–20 mm)</span>
+                <span><i style="background:#de07a1"></i>High (above 20 mm)</span>
+            </div>
 
             <div class="chart-container">
                 <canvas id="rainfallChart"></canvas>
