@@ -1,4 +1,3 @@
-
 let rainfallData = [];
 let rainfallChartInstance = null;
 
@@ -6,6 +5,7 @@ let rainfallChartInstance = null;
 async function loadData() {
     try {
         const response = await fetch("perlis_weather_cleaned.csv");
+
 
         if (!response.ok) {
             throw new Error("Dataset could not be loaded.");
@@ -65,9 +65,11 @@ function calculateRainfall() {
         ...rainfallData.map(item => item.rainfall)
     );
 
-    const lowest = Math.min(
-        ...rainfallData.map(item => item.rainfall)
-    );
+    const rainyDays = rainfallData
+        .map(item => item.rainfall)
+        .filter(value => value > 0);
+
+    const lowest = rainyDays.length ? Math.min(...rainyDays) : 0;
 
     document.getElementById("totalRainfall").textContent =
         total.toFixed(2) + " mm";
@@ -135,7 +137,10 @@ function createRainfallChart(data) {
         type: "line",
 
         data: {
-            labels: data.map(item => item.date),
+            labels: data.map(item => {
+                const [year, month, day] = toISO(item.date).split("-");
+                return day + "/" + month + "/" + year.slice(2);
+            }),
 
             datasets: [{
                 label: "Rainfall (mm)",
@@ -151,19 +156,33 @@ function createRainfallChart(data) {
             responsive: true,
             maintainAspectRatio: false,
 
+            plugins: {
+                legend: {
+                    labels: {
+                        font: { size: 16, weight: "bold" }
+                    }
+                }
+            },
+
             scales: {
                 y: {
                     beginAtZero: true,
                     title: {
                         display: true,
-                        text: "Rainfall (mm)"
+                        text: "Rainfall (mm)",
+                        font: { size: 14, weight: "bold" }
                     }
                 },
 
                 x: {
                     title: {
                         display: true,
-                        text: "Date"
+                        text: "Date",
+                        font: { size: 14, weight: "bold" }
+                    },
+                    ticks: {
+                        maxTicksLimit: 10,
+                        maxRotation: 0
                     }
                 }
             }
@@ -173,36 +192,73 @@ function createRainfallChart(data) {
 
 
 // SEARCH AND FILTER
+// Tukar date jadi format 2024-01-31 supaya boleh compare
+function toISO(text) {
+    const parts = text.split(" ")[0].split(/[-\/]/);
+    if (parts[0].length !== 4) parts.reverse(); // 31/01/2024
+    const [year, month, day] = parts;
+    return year + "-" + month.padStart(2, "0") + "-" + day.padStart(2, "0");
+}
+
+// SEARCH AND FILTER
 function filterData() {
-    const keyword = document.getElementById("searchInput")
-        .value.toLowerCase().trim();
+    const start = document.getElementById("startDate").value;
+    const end = document.getElementById("endDate").value;
 
-    const filter = document.getElementById("rainfallFilter").value;
+    const ticked = [...document.querySelectorAll("#filterPanel input:checked")]
+        .map(box => box.value);
 
-    let filteredData = rainfallData.filter(item => {
-        const matchesDate = item.date.toLowerCase().includes(keyword);
+    const filteredData = rainfallData.filter(item => {
+        let level = "medium";
+        if (item.rainfall < 10) level = "low";
+        else if (item.rainfall > 20) level = "high";
 
-        let matchesRainfall = true;
+        const date = toISO(item.date);
+        const afterStart = !start || date >= start;
+        const beforeEnd = !end || date <= end;
+        const matchesRainfall = ticked.length === 0 || ticked.includes(level);
 
-        if (filter === "low") {
-            matchesRainfall = item.rainfall < 10;
-        }
-
-        else if (filter === "medium") {
-            matchesRainfall =
-                item.rainfall >= 10 && item.rainfall <= 20;
-        }
-
-        else if (filter === "high") {
-            matchesRainfall = item.rainfall > 20;
-        }
-
-        return matchesDate && matchesRainfall;
+        return afterStart && beforeEnd && matchesRainfall;
     });
 
     displayData(filteredData);
     createRainfallChart(filteredData);
 }
+
+// EVENT LISTENERS
+document.getElementById("startDate")
+    .addEventListener("change", filterData);
+
+document.getElementById("endDate")
+    .addEventListener("change", filterData);
+
+document.getElementById("filterButton")
+    .addEventListener("click", () => {
+        const panel = document.getElementById("filterPanel");
+        panel.hidden = !panel.hidden;
+    });
+
+document.getElementById("filterPanel")
+    .addEventListener("change", filterData);
+
+// START WEBSITE
+loadData();
+
+// EVENT LISTENERS
+document.getElementById("searchInput")
+    .addEventListener("input", filterData);
+
+document.getElementById("filterButton")
+    .addEventListener("click", () => {
+        const panel = document.getElementById("filterPanel");
+        panel.hidden = !panel.hidden;
+    });
+
+document.getElementById("filterPanel")
+    .addEventListener("change", filterData);
+
+// START WEBSITE
+loadData();
 
 
 // EVENT LISTENERS
