@@ -102,6 +102,13 @@ input:focus, select:focus {
     overflow-x: auto;
     border-radius: 12px;
     border: 1px solid #f0cfd9;
+    max-height: 500px;
+    overflow: auto;
+}
+
+.table-container th {
+    position: sticky;
+    top: 0;
 }
 
 table {
@@ -149,6 +156,50 @@ footer {
     font-size: 14px;
 }
 
+.filter-bar { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+.filter-bar > input { flex: 1; margin-bottom: 0; }
+.filter-box { position: relative; }
+
+#filterButton {
+    display: flex; align-items: center; gap: 6px;
+    padding: 12px 18px; border: 1px solid #e5b8c6; border-radius: 10px;
+    background: white; color: #4f6b44; font-size: 15px; cursor: pointer;
+}
+
+.filter-panel {
+    position: absolute; right: 0; top: 110%; z-index: 5; width: 220px;
+    background: white; padding: 12px; border: 1px solid #e5b8c6;
+    border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.filter-panel label { display: block; padding: 6px 0; cursor: pointer; }
+.filter-panel input { width: auto; margin: 0 8px 0 0; accent-color: #6b8f5e; }
+
+.filter-bar { flex-wrap: wrap; }
+.filter-bar > span { align-self: center; }
+
+
+/* Card gerak bila hover */
+.stat-card {
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 10px 22px rgba(107, 143, 94, 0.25);
+    background: #fde8ef;
+}
+
+/* Nombor goyang sikit */
+.stat-card:hover p {
+    animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+    25% { transform: rotate(-4deg); }
+    75% { transform: rotate(4deg); }
+}
 @media (max-width: 850px) {
     .stat-container {
         grid-template-columns: repeat(2, 1fr);
