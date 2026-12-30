@@ -134,7 +134,7 @@ function createRainfallChart(data) {
     }
 
     rainfallChartInstance = new Chart(ctx, {
-        type: "line",
+        type: "bar",
 
         data: {
             labels: data.map(item => {
@@ -145,10 +145,11 @@ function createRainfallChart(data) {
             datasets: [{
                 label: "Rainfall (mm)",
                 data: data.map(item => item.rainfall),
-                borderColor: "#0891b2",
-                backgroundColor: "rgba(8,145,178,0.2)",
-                fill: true,
-                tension: 0.3
+                backgroundColor: data.map(item => {
+                    if (item.rainfall < 10) return "#e6a524";   // low
+                    if (item.rainfall <= 20) return "#02ff2c";  // medium
+                    return "#de07a1";                           // high
+                })
             }]
         },
 
@@ -267,6 +268,9 @@ document.getElementById("searchInput")
 
 document.getElementById("rainfallFilter")
     .addEventListener("change", filterData);
+
+
+
 
 
 // START WEBSITE
