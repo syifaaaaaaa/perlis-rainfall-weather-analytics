@@ -17,6 +17,14 @@ header {
     text-align: center;
     padding: 46px 20px;
     border-bottom: 4px solid #f7c6d4;
+    position: relative;
+    isolation: isolate;
+    max-width: 850px;
+    margin: 20px auto 0;
+    padding: 90px 50px 55px;
+    background: none;
+    border: none;
+    filter: drop-shadow(0 10px 12px rgba(12, 12, 12, 0.93));
 }
 
 header h1 {
@@ -218,4 +226,66 @@ footer {
     .stat-container {
         grid-template-columns: 1fr;
     }
+}
+
+/* Background hujan */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' stroke='%235b9bbd' stroke-width='2' stroke-linecap='round' opacity='0.45'%3E%3Cpath d='M20 10l-4 18M75 45l-4 18M45 95l-4 18M105 125l-4 18'/%3E%3C/svg%3E");
+    animation: hujan 1.9s linear infinite;
+}
+
+@keyframes hujan {
+    from { background-position: 0 0; }
+    to   { background-position: -120px 480px; }
+}
+
+@keyframes floating {
+    from { background-position: 0 0, 100px 50px; }
+    to   { background-position: 220px -440px, -240px -290px; }
+}
+
+/* Legend warna graph */
+.rain-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.rain-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: #f2f7ef;
+    border: 1px solid #cce0c3;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.rain-legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* Header bentuk awan */
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #6b8f5e, #8eb07c, #e89ab0);
+    -webkit-mask: var(--awan) center / 100% 100% no-repeat;
+    mask: var(--awan) center / 100% 100% no-repeat;
+}
+
+header {
+    --awan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Crect x='5' y='75' width='390' height='122' rx='60'/%3E%3Ccircle cx='100' cy='90' r='60'/%3E%3Ccircle cx='205' cy='80' r='78'/%3E%3Ccircle cx='305' cy='95' r='62'/%3E%3C/svg%3E");
 }
